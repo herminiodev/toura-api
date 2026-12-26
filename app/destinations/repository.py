@@ -1,10 +1,16 @@
 from collections.abc import Sequence
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, delete, func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, contains_eager
 
 from app.core.search import contains
-from app.destinations.models import Category, Destination, DestinationTranslation
+from app.destinations.models import (
+    Category,
+    Destination,
+    DestinationPassage,
+    DestinationTranslation,
+)
 from app.provinces.models import Province
 
 
@@ -50,6 +56,27 @@ class DestinationRepository:
     def add(self, destination: Destination) -> None:
         self._session.add(destination)
         self._session.flush()
+
+    def replace_passages(self, slug: str, passages: Sequence[dict[str, str]]) -> None:
+        """Leave the destination with exactly these passages, changing only what is different."""
+        destination_id = self._session.scalars(
+            select(Destination.id).where(Destination.slug == slug)
+        ).one()
+        self._session.execute(
+            delete(DestinationPassage).where(
+                DestinationPassage.destination_id == destination_id,
+                DestinationPassage.topic.not_in({item["topic"] for item in passages}),
+            )
+        )
+        new = insert(DestinationPassage).values(
+            [{"destination_id": destination_id, **item} for item in passages]
+        )
+        self._session.execute(
+            new.on_conflict_do_update(
+                index_elements=["destination_id", "topic", "language"],
+                set_={"text": new.excluded.text, "source_url": new.excluded.source_url},
+            )
+        )
 
     @staticmethod
     def _in_language(language: str) -> Select[Destination]:

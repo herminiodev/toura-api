@@ -1,6 +1,6 @@
 # Toura API
 
-Tourism API for Angola: 21 provinces and the first destinations, in English and Portuguese, each with its source.
+Tourism API for Angola: 21 provinces and 21 destinations, in English and Portuguese, each with its source.
 [Versão em português](README.pt.md)
 
 Toura is an independent proposal. It is not an official platform and has no link to any government body.

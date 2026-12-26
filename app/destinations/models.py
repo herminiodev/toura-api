@@ -17,6 +17,15 @@ class Category(StrEnum):
     HISTORIC = "historic"
 
 
+class Topic(StrEnum):
+    HISTORY = "history"
+    NATURE = "nature"
+    CULTURE = "culture"
+    HIGHLIGHTS = "highlights"
+    CLIMATE = "climate"
+    ACCESS = "access"
+
+
 class Destination(Base):
     __tablename__ = "destinations"
     __table_args__ = (
@@ -55,3 +64,31 @@ class DestinationTranslation(Base):
     language: Mapped[str] = mapped_column(String(2), primary_key=True)
     name: Mapped[str] = mapped_column(String(120))
     summary: Mapped[str] = mapped_column(String(500))
+
+
+class DestinationPassage(Base):
+    """One short text about one topic, in one language. The unit the assistant searches and cites.
+
+    The source is on every row, so no text can be stored or cited without one.
+    """
+
+    __tablename__ = "destination_passages"
+    __table_args__ = (
+        CheckConstraint(
+            "topic IN ('history', 'nature', 'culture', 'highlights', 'climate', 'access')",
+            name="ck_destination_passages_topic",
+        ),
+        CheckConstraint("language IN ('en', 'pt')", name="ck_destination_passages_language"),
+        CheckConstraint("text ~ '[^[:space:]]'", name="ck_destination_passages_text"),
+        CheckConstraint(
+            "source_url ~ '^https?://[^[:space:]]+$'", name="ck_destination_passages_source_url"
+        ),
+    )
+
+    destination_id: Mapped[int] = mapped_column(
+        ForeignKey("destinations.id", ondelete="CASCADE"), primary_key=True
+    )
+    topic: Mapped[str] = mapped_column(String(20), primary_key=True)
+    language: Mapped[str] = mapped_column(String(2), primary_key=True)
+    text: Mapped[str] = mapped_column(String(1000))
+    source_url: Mapped[str] = mapped_column(String(500))

@@ -59,3 +59,18 @@ class DestinationIn(BaseModel):
     longitude: float = Field(ge=-180, le=180, allow_inf_nan=False)
     source_url: Annotated[HttpUrl, Field(max_length=500)]
     translations: TranslationsIn
+
+
+PassageText = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000, pattern=NO_NUL)
+]
+
+
+class PassageIn(BaseModel):
+    """The same facts in both languages, from one source."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source_url: Annotated[HttpUrl, Field(max_length=500)]
+    en: PassageText
+    pt: PassageText

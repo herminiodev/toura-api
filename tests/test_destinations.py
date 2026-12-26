@@ -5,14 +5,15 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 from qa_toolkit import Contract, Template, record_queries, run_together
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.core.database import get_engine
+from app.destinations.models import DestinationPassage
 from app.main import create_app
-from app.seed import seed
+from app.seed import DATA, DESTINATIONS, PASSAGES, seed
 
 KEY = "test-key"
 HEADERS = {"X-API-Key": KEY}
@@ -219,6 +220,61 @@ def test_the_database_also_refuses_bad_values(client: TestClient, change: str) -
 
 def test_seed_is_valid_and_can_run_twice(client: TestClient) -> None:
     with Session(get_engine()) as session:
-        assert seed(session) == 7
+        assert seed(session) == 21
         assert seed(session) == 0
-    assert client.get("/v1/destinations").json()["total"] == 7
+    assert client.get("/v1/destinations").json()["total"] == 21
+
+
+def test_every_destination_has_passages_and_no_other() -> None:
+    destinations = DESTINATIONS.validate_json((DATA / "seed.json").read_bytes())
+    passages = PASSAGES.validate_json((DATA / "passages.json").read_bytes())
+    assert passages.keys() == {item.slug for item in destinations}
+    assert all(len(topics) >= 2 for topics in passages.values())
+
+
+def test_seed_makes_the_passages_follow_the_file() -> None:
+    query = select(DestinationPassage).order_by(
+        DestinationPassage.destination_id, DestinationPassage.topic, DestinationPassage.language
+    )
+    with Session(get_engine()) as session:
+        seed(session)
+        first = [(row.topic, row.language, row.text) for row in session.scalars(query)]
+        assert len(first) == 2 * 58  # the same passages in both languages
+        session.execute(
+            text("UPDATE destination_passages SET text = 'wrong' WHERE language = 'pt'")
+        )
+        session.execute(
+            text(
+                "INSERT INTO destination_passages SELECT destination_id, 'climate', 'en', 'old',"
+                " 'https://example.com' FROM destination_passages"
+                " JOIN destinations ON id = destination_id"
+                " WHERE slug = 'kalandula-falls' LIMIT 1"
+            )
+        )
+        session.commit()
+        session.expire_all()
+        seed(session)
+        assert [(row.topic, row.language, row.text) for row in session.scalars(query)] == first
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "source_url = NULL",
+        "source_url = ''",
+        "source_url = 'a friend'",
+        "text = ' '",
+        "topic = 'prices'",
+        "language = 'fr'",
+    ],
+)
+def test_the_database_refuses_a_passage_without_a_source_or_a_text(change: str) -> None:
+    with Session(get_engine()) as session:
+        seed(session)
+        with pytest.raises(IntegrityError):
+            session.execute(
+                text(
+                    f"UPDATE destination_passages SET {change}"  # noqa: S608
+                    " WHERE topic = 'access' AND language = 'en'"
+                )
+            )

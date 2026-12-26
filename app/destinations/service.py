@@ -1,11 +1,19 @@
+from collections.abc import Mapping
+
 from psycopg.errors import UniqueViolation
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.destinations.models import Category, Destination, DestinationTranslation
+from app.destinations.models import Category, Destination, DestinationTranslation, Topic
 from app.destinations.repository import DestinationRepository
-from app.destinations.schemas import DestinationIn, DestinationList, DestinationOut, ProvinceRef
+from app.destinations.schemas import (
+    DestinationIn,
+    DestinationList,
+    DestinationOut,
+    PassageIn,
+    ProvinceRef,
+)
 from app.provinces.service import ProvinceService
 
 
@@ -65,6 +73,20 @@ class DestinationService:
         created = to_out(destination, language)
         self._session.commit()
         return created
+
+    def replace_passages(self, slug: str, passages: Mapping[Topic, PassageIn]) -> None:
+        rows = [
+            {
+                "topic": topic.value,
+                "language": language,
+                "text": text,
+                "source_url": str(passage.source_url),
+            }
+            for topic, passage in passages.items()
+            for language, text in (("en", passage.en), ("pt", passage.pt))
+        ]
+        self._repository.replace_passages(slug, rows)
+        self._session.commit()
 
 
 def to_out(destination: Destination, language: str) -> DestinationOut:

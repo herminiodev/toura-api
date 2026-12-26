@@ -1,6 +1,6 @@
 # Toura API
 
-API de turismo para Angola: 21 províncias e os primeiros destinos, em inglês e português, cada um com a sua fonte.
+API de turismo para Angola: 21 províncias e 21 destinos, em inglês e português, cada um com a sua fonte.
 [English version](README.md)
 
 O Toura é uma proposta independente. Não é uma plataforma oficial nem tem ligação a nenhum órgão do Estado.

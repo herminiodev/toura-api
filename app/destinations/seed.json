@@ -124,5 +124,257 @@
         "summary": "O parque nacional mais pequeno de Angola, a cerca de 50 km da cidade de Malanje, criado para proteger a palanca-negra-gigante."
       }
     }
+  },
+  {
+    "slug": "quicama-national-park",
+    "province": "icolo-e-bengo",
+    "category": "nature",
+    "latitude": -9.75,
+    "longitude": 13.58333,
+    "source_url": "https://en.wikipedia.org/wiki/Qui%C3%A7ama_National_Park",
+    "translations": {
+      "en": {
+        "name": "Quiçama National Park",
+        "summary": "A national park about 70 km from Luanda, between the Cuanza River, the Longa River and the Atlantic coast. UNESCO made it a biosphere reserve in 2025."
+      },
+      "pt": {
+        "name": "Parque Nacional da Quiçama",
+        "summary": "Parque nacional a cerca de 70 km de Luanda, entre o rio Cuanza, o rio Longa e a costa atlântica. A UNESCO classificou-o como reserva da biosfera em 2025."
+      }
+    }
+  },
+  {
+    "slug": "pungo-andongo-black-rocks",
+    "province": "malanje",
+    "category": "nature",
+    "latitude": -9.6625,
+    "longitude": 15.58389,
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rocks_at_Pungo_Andongo",
+    "translations": {
+      "en": {
+        "name": "Black Rocks at Pungo Andongo",
+        "summary": "Very large rock formations that rise above the savanna in Cacuso, Malanje, beside the old capital of the Kingdom of Ndongo."
+      },
+      "pt": {
+        "name": "Pedras Negras de Pungo Andongo",
+        "summary": "Enormes formações rochosas que se erguem na savana, em Cacuso, Malanje, junto da antiga capital do Reino do Ndongo."
+      }
+    }
+  },
+  {
+    "slug": "cameia-national-park",
+    "province": "moxico-leste",
+    "category": "nature",
+    "latitude": -11.88333,
+    "longitude": 21.66667,
+    "source_url": "https://en.wikipedia.org/wiki/Cameia_National_Park",
+    "translations": {
+      "en": {
+        "name": "Cameia National Park",
+        "summary": "A park of plains that flood with the seasons, about 1,100 metres above sea level, in the Zambezi basin."
+      },
+      "pt": {
+        "name": "Parque Nacional da Cameia",
+        "summary": "Parque de planícies que inundam conforme a estação, a cerca de 1.100 metros de altitude, na bacia do Zambeze."
+      }
+    }
+  },
+  {
+    "slug": "bicuar-national-park",
+    "province": "huila",
+    "category": "nature",
+    "latitude": -15.28978,
+    "longitude": 14.80722,
+    "source_url": "https://pt.wikipedia.org/wiki/Parque_Nacional_de_Bicuar",
+    "translations": {
+      "en": {
+        "name": "Bicuar National Park",
+        "summary": "A park of sandy hills and bush on the Huíla Plateau, about 120 km from Lubango, known for its large mammals."
+      },
+      "pt": {
+        "name": "Parque Nacional do Bicuar",
+        "summary": "Parque de colinas arenosas e arbustos no Planalto da Huíla, a cerca de 120 km do Lubango, conhecido pelos seus grandes mamíferos."
+      }
+    }
+  },
+  {
+    "slug": "national-museum-of-slavery",
+    "province": "luanda",
+    "category": "historic",
+    "latitude": -8.958,
+    "longitude": 13.105,
+    "source_url": "https://en.wikipedia.org/wiki/National_Museum_of_Slavery",
+    "translations": {
+      "en": {
+        "name": "National Museum of Slavery",
+        "summary": "A museum founded in 1977 at Morro da Cruz, Luanda, about the history of slavery in Angola."
+      },
+      "pt": {
+        "name": "Museu Nacional da Escravatura",
+        "summary": "Museu fundado em 1977 no Morro da Cruz, em Luanda, sobre a história da escravatura em Angola."
+      }
+    }
+  },
+  {
+    "slug": "national-museum-of-anthropology",
+    "province": "luanda",
+    "category": "culture",
+    "latitude": -8.81358,
+    "longitude": 13.2278,
+    "source_url": "https://pt.wikipedia.org/wiki/Museu_Nacional_de_Antropologia_(Angola)",
+    "translations": {
+      "en": {
+        "name": "National Museum of Anthropology",
+        "summary": "A museum in the Coqueiros district of Luanda, opened in 1976, with traditional objects, musical instruments and masks."
+      },
+      "pt": {
+        "name": "Museu Nacional de Antropologia",
+        "summary": "Museu no bairro dos Coqueiros, em Luanda, fundado em 1976, com peças tradicionais, instrumentos musicais e máscaras."
+      }
+    }
+  },
+  {
+    "slug": "mussulo",
+    "province": "luanda",
+    "category": "beach",
+    "latitude": -8.96361,
+    "longitude": 13.05167,
+    "source_url": "https://en.wikipedia.org/wiki/Mussulo",
+    "translations": {
+      "en": {
+        "name": "Mussulo",
+        "summary": "A sand spit about 30 km long, south of the city of Luanda, with calm beaches on the bay side."
+      },
+      "pt": {
+        "name": "Mussulo",
+        "summary": "Restinga de areia com cerca de 30 km, a sul da cidade de Luanda, com praias calmas do lado da baía."
+      }
+    }
+  },
+  {
+    "slug": "miradouro-da-lua",
+    "province": "luanda",
+    "category": "nature",
+    "latitude": -9.22111,
+    "longitude": 13.08972,
+    "source_url": "https://pt.wikipedia.org/wiki/Miradouro_da_Lua",
+    "translations": {
+      "en": {
+        "name": "Miradouro da Lua",
+        "summary": "Cliffs shaped by wind and rain into a landscape that looks like the Moon, 40 km south of Luanda."
+      },
+      "pt": {
+        "name": "Miradouro da Lua",
+        "summary": "Falésias que o vento e a chuva transformaram numa paisagem lunar, 40 km a sul de Luanda."
+      }
+    }
+  },
+  {
+    "slug": "iron-palace",
+    "province": "luanda",
+    "category": "culture",
+    "latitude": -8.81201,
+    "longitude": 13.23555,
+    "source_url": "https://pt.wikipedia.org/wiki/Pal%C3%A1cio_de_Ferro",
+    "translations": {
+      "en": {
+        "name": "Iron Palace",
+        "summary": "A historic iron building in Luanda with metal filigree and a veranda all around it. Its origin is not documented."
+      },
+      "pt": {
+        "name": "Palácio de Ferro",
+        "summary": "Edifício histórico de ferro em Luanda, com filigrana metálica e uma varanda a toda a volta. A sua origem não está documentada."
+      }
+    }
+  },
+  {
+    "slug": "massangano-fort",
+    "province": "cuanza-norte",
+    "category": "historic",
+    "latitude": -9.6294,
+    "longitude": 14.25647,
+    "source_url": "https://pt.wikipedia.org/wiki/Forte_de_Massangano",
+    "translations": {
+      "en": {
+        "name": "Massangano Fort",
+        "summary": "A Portuguese fort on the bank of the Cuanza River, built in 1583 and listed as a national monument in 1923."
+      },
+      "pt": {
+        "name": "Forte de Massangano",
+        "summary": "Forte português na margem do rio Cuanza, erguido em 1583 e classificado como Monumento Nacional em 1923."
+      }
+    }
+  },
+  {
+    "slug": "lobito",
+    "province": "benguela",
+    "category": "beach",
+    "latitude": -12.35,
+    "longitude": 13.5464,
+    "source_url": "https://en.wikipedia.org/wiki/Lobito",
+    "translations": {
+      "en": {
+        "name": "Lobito",
+        "summary": "A port city in Benguela Province, built on a sand spit about 5 km long that protects a natural harbour."
+      },
+      "pt": {
+        "name": "Lobito",
+        "summary": "Cidade portuária da província de Benguela, construída numa restinga de cerca de 5 km que protege um porto natural."
+      }
+    }
+  },
+  {
+    "slug": "benguela",
+    "province": "benguela",
+    "category": "culture",
+    "latitude": -12.55,
+    "longitude": 13.41667,
+    "source_url": "https://en.wikipedia.org/wiki/Benguela",
+    "translations": {
+      "en": {
+        "name": "Benguela",
+        "summary": "A coastal city founded in 1617, capital of the province with the same name."
+      },
+      "pt": {
+        "name": "Benguela",
+        "summary": "Cidade costeira fundada em 1617, capital da província com o mesmo nome."
+      }
+    }
+  },
+  {
+    "slug": "mocamedes",
+    "province": "namibe",
+    "category": "culture",
+    "latitude": -15.19528,
+    "longitude": 12.15083,
+    "source_url": "https://en.wikipedia.org/wiki/Mo%C3%A7%C3%A2medes",
+    "translations": {
+      "en": {
+        "name": "Moçâmedes",
+        "summary": "The capital of Namibe Province, a port city with a cool, dry climate beside the Namib Desert."
+      },
+      "pt": {
+        "name": "Moçâmedes",
+        "summary": "Capital da província do Namibe, uma cidade portuária de clima fresco e seco junto ao deserto do Namibe."
+      }
+    }
+  },
+  {
+    "slug": "lubango",
+    "province": "huila",
+    "category": "culture",
+    "latitude": -14.91667,
+    "longitude": 13.5,
+    "source_url": "https://en.wikipedia.org/wiki/Lubango",
+    "translations": {
+      "en": {
+        "name": "Lubango",
+        "summary": "The capital of Huíla Province, in a valley 1,760 metres above sea level, known as the coldest city in Angola."
+      },
+      "pt": {
+        "name": "Lubango",
+        "summary": "Capital da província da Huíla, num vale a 1.760 metros de altitude, conhecida como a cidade mais fria de Angola."
+      }
+    }
   }
 ]
