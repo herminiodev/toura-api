@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: toura
+      POSTGRES_PASSWORD: toura
+      POSTGRES_DB: toura
+    ports: ["127.0.0.1:${DB_PORT:-5433}:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      # 127.0.0.1 forces TCP: the temporary server used during setup does not accept it.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "toura"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  api:
+    build:
+      context: .
+      target: api
+    command: sh -c "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://toura:toura@db:5432/toura
+      ADMIN_API_KEY_SHA256: ${ADMIN_API_KEY_SHA256:-}
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+  test:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    environment:
+      DATABASE_URL: postgresql+psycopg://toura:toura@db:5432/toura_test
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres:

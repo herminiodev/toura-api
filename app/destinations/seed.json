@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "kalandula-falls",
+    "province": "malanje",
+    "category": "nature",
+    "latitude": -9.07583,
+    "longitude": 16.00333,
+    "source_url": "https://en.wikipedia.org/wiki/Kalandula_Falls",
+    "translations": {
+      "en": {
+        "name": "Kalandula Falls",
+        "summary": "Waterfalls on the Lucala River, 105 metres high and about 400 metres wide, among the largest in Africa by volume."
+      },
+      "pt": {
+        "name": "Quedas de Kalandula",
+        "summary": "Quedas de água no rio Lucala, com 105 metros de altura e cerca de 400 metros de largura, entre as maiores de África em volume."
+      }
+    }
+  },
+  {
+    "slug": "tundavala-gap",
+    "province": "huila",
+    "category": "nature",
+    "latitude": -14.81767,
+    "longitude": 13.38144,
+    "source_url": "https://en.wikipedia.org/wiki/Tundavala_Gap",
+    "translations": {
+      "en": {
+        "name": "Tundavala Gap",
+        "summary": "A canyon on the edge of the Humpata Plateau, about 18 km from Lubango. The rim is above 2,200 metres and the plain lies some 1,000 metres below."
+      },
+      "pt": {
+        "name": "Fenda da Tundavala",
+        "summary": "Desfiladeiro na beira do planalto da Humpata, a cerca de 18 km do Lubango. O topo fica acima dos 2200 metros e a planície cerca de 1000 metros mais abaixo."
+      }
+    }
+  },
+  {
+    "slug": "mbanza-kongo",
+    "province": "zaire",
+    "category": "historic",
+    "latitude": -6.26778,
+    "longitude": 14.24806,
+    "source_url": "https://whc.unesco.org/en/list/1511/",
+    "translations": {
+      "en": {
+        "name": "Mbanza Kongo",
+        "summary": "Former capital of the Kingdom of Kongo and a UNESCO World Heritage Site since 2017, with the area of the royal residence, the holy tree and the royal burial places."
+      },
+      "pt": {
+        "name": "Mbanza Kongo",
+        "summary": "Antiga capital do Reino do Kongo e Património Mundial da UNESCO desde 2017, com a zona da residência real, a árvore sagrada e os túmulos dos reis."
+      }
+    }
+  },
+  {
+    "slug": "iona-national-park",
+    "province": "namibe",
+    "category": "nature",
+    "latitude": -16.67,
+    "longitude": 12.33,
+    "source_url": "https://en.wikipedia.org/wiki/Iona_National_Park",
+    "translations": {
+      "en": {
+        "name": "Iona National Park",
+        "summary": "The largest national park in Angola, between the Atlantic, the Curoca River and the Cunene River, with moving dunes, wide plains and rocky mountains."
+      },
+      "pt": {
+        "name": "Parque Nacional do Iona",
+        "summary": "O maior parque nacional de Angola, entre o Atlântico, o rio Curoca e o rio Cunene, com dunas móveis, grandes planícies e montanhas rochosas."
+      }
+    }
+  },
+  {
+    "slug": "sao-miguel-fortress",
+    "province": "luanda",
+    "category": "historic",
+    "latitude": -8.8083,
+    "longitude": 13.2234,
+    "source_url": "https://en.wikipedia.org/wiki/Fortress_of_S%C3%A3o_Miguel",
+    "translations": {
+      "en": {
+        "name": "São Miguel Fortress",
+        "summary": "A Portuguese fortress founded in 1576 in Luanda. It was called Fort Aardenburgh during the Dutch occupation, from 1641 to 1648."
+      },
+      "pt": {
+        "name": "Fortaleza de São Miguel",
+        "summary": "Fortaleza portuguesa fundada em 1576, em Luanda. Chamou-se Fort Aardenburgh durante a ocupação holandesa, de 1641 a 1648."
+      }
+    }
+  },
+  {
+    "slug": "mount-moco",
+    "province": "huambo",
+    "category": "adventure",
+    "latitude": -12.46667,
+    "longitude": 15.16667,
+    "source_url": "https://en.wikipedia.org/wiki/Mount_Moco",
+    "translations": {
+      "en": {
+        "name": "Mount Moco",
+        "summary": "The highest mountain in Angola, at 2,620 metres, about 70 km west of the city of Huambo. It attracts hikers and birdwatchers."
+      },
+      "pt": {
+        "name": "Morro do Moco",
+        "summary": "A montanha mais alta de Angola, com 2620 metros, a cerca de 70 km a oeste da cidade do Huambo. Atrai caminhantes e observadores de aves."
+      }
+    }
+  },
+  {
+    "slug": "cangandala-national-park",
+    "province": "malanje",
+    "category": "nature",
+    "latitude": -9.8,
+    "longitude": 16.75,
+    "source_url": "https://pt.wikipedia.org/wiki/Parque_Nacional_da_Cangandala",
+    "translations": {
+      "en": {
+        "name": "Cangandala National Park",
+        "summary": "The smallest national park in Angola, about 50 km from the city of Malanje, created to protect the giant sable antelope."
+      },
+      "pt": {
+        "name": "Parque Nacional da Cangandala",
+        "summary": "O parque nacional mais pequeno de Angola, a cerca de 50 km da cidade de Malanje, criado para proteger a palanca-negra-gigante."
+      }
+    }
+  }
+]
