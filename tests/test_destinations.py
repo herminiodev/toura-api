@@ -1,13 +1,11 @@
-import copy
 import hashlib
 from collections.abc import Iterator
-from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import event, text
+from qa_toolkit import Contract, Template, record_queries, run_together
+from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -18,18 +16,20 @@ from app.seed import seed
 
 KEY = "test-key"
 HEADERS = {"X-API-Key": KEY}
-VALID: dict[str, Any] = {
-    "slug": "blue-bay",
-    "province": "namibe",
-    "category": "beach",
-    "latitude": -15.2,
-    "longitude": 12.1,
-    "source_url": "https://example.com/blue-bay",
-    "translations": {
-        "en": {"name": "Blue Bay", "summary": "A bay."},
-        "pt": {"name": "Baía Azul", "summary": "Uma baía."},
-    },
-}
+VALID = Template(
+    {
+        "slug": "blue-bay",
+        "province": "namibe",
+        "category": "beach",
+        "latitude": -15.2,
+        "longitude": 12.1,
+        "source_url": "https://example.com/blue-bay",
+        "translations": {
+            "en": {"name": "Blue Bay", "summary": "A bay."},
+            "pt": {"name": "Baía Azul", "summary": "Uma baía."},
+        },
+    }
+)
 
 
 @pytest.fixture(autouse=True)
@@ -46,11 +46,12 @@ def client() -> Iterator[TestClient]:
         admin_api_key_sha256=hashlib.sha256(KEY.encode()).hexdigest()
     )
     with TestClient(app, raise_server_exceptions=False) as test_client:
+        Contract(app.openapi()).watch(test_client)
         yield test_client
 
 
 def create(client: TestClient, **changes: Any) -> None:
-    response = client.post("/v1/destinations", json=VALID | changes, headers=HEADERS)
+    response = client.post("/v1/destinations", json=VALID(**changes), headers=HEADERS)
     assert response.status_code == 201, response.text
 
 
@@ -60,7 +61,7 @@ def slugs(client: TestClient, **params: str | int) -> list[str]:
 
 
 def test_creates_and_returns_a_destination(client: TestClient) -> None:
-    response = client.post("/v1/destinations", json=VALID, headers=HEADERS)
+    response = client.post("/v1/destinations", json=VALID(), headers=HEADERS)
     assert response.status_code == 201
     assert response.headers["Location"] == "/v1/destinations/blue-bay"
     assert response.json() == {
@@ -137,48 +138,42 @@ def test_refuses_to_create_without_the_right_key(
 def test_nobody_can_create_when_no_key_is_configured() -> None:
     app = create_app()
     app.dependency_overrides[get_settings] = lambda: Settings(admin_api_key_sha256=None)
-    response = TestClient(app).post("/v1/destinations", json=VALID, headers=HEADERS)
+    response = TestClient(app).post("/v1/destinations", json=VALID(), headers=HEADERS)
     assert response.status_code == 401
 
 
 @pytest.mark.parametrize(
-    ("path", "value"),
+    ("field", "value"),
     [
-        (("latitude",), 90.1),
-        (("latitude",), "NaN"),
-        (("longitude",), -180.1),
-        (("category",), "casino"),
-        (("slug",), "Blue Bay"),
-        (("source_url",), "javascript:alert(1)"),
-        (("extra",), "x"),
-        (("translations", "pt"), None),
-        (("translations", "fr"), {"name": "Baie", "summary": "Une baie."}),
-        (("translations", "en", "name"), "   "),
-        (("translations", "en", "name"), "a\x00b"),
-        (("translations", "en", "summary"), "x" * 501),
+        ("latitude", 90.1),
+        ("latitude", "NaN"),
+        ("longitude", -180.1),
+        ("category", "casino"),
+        ("slug", "Blue Bay"),
+        ("source_url", "javascript:alert(1)"),
+        ("extra", "x"),
+        ("translations__pt", None),
+        ("translations__fr", {"name": "Baie", "summary": "Une baie."}),
+        ("translations__en__name", "   "),
+        ("translations__en__name", "a\x00b"),
+        ("translations__en__summary", "x" * 501),
     ],
 )
-def test_rejects_invalid_data(client: TestClient, path: tuple[str, ...], value: object) -> None:
-    data = copy.deepcopy(VALID)
-    target = data
-    for part in path[:-1]:
-        target = target[part]
-    target[path[-1]] = value
-    response = client.post("/v1/destinations", json=data, headers=HEADERS)
+def test_rejects_invalid_data(client: TestClient, field: str, value: object) -> None:
+    response = client.post("/v1/destinations", json=VALID(**{field: value}), headers=HEADERS)
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "validation_error"
-    assert response.json()["error"]["fields"][0]["field"] == ".".join(("body", *path))
+    assert response.json()["error"]["fields"][0]["field"] == f"body.{field.replace('__', '.')}"
 
 
 def test_requires_both_languages(client: TestClient) -> None:
-    data = VALID | {"translations": {"en": VALID["translations"]["en"]}}
+    data = VALID.without("translations__pt")
     response = client.post("/v1/destinations", json=data, headers=HEADERS)
     assert response.status_code == 422
 
 
 def test_unknown_province_is_refused(client: TestClient) -> None:
-    data = VALID | {"province": "atlantis"}
-    response = client.post("/v1/destinations", json=data, headers=HEADERS)
+    response = client.post("/v1/destinations", json=VALID(province="atlantis"), headers=HEADERS)
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "province_not_found"
 
@@ -190,44 +185,27 @@ def test_a_nul_character_is_a_client_error(client: TestClient, path: str) -> Non
 
 
 def test_simultaneous_requests_create_only_one(client: TestClient) -> None:
-    attempts = 5  # the connection pool holds five connections
-    barrier = Barrier(attempts)
+    def attempt(latitude: int) -> tuple[int, str | None]:
+        response = client.post("/v1/destinations", json=VALID(latitude=latitude), headers=HEADERS)
+        return response.status_code, response.json().get("error", {}).get("code")
 
-    def attempt(number: int) -> int:
-        barrier.wait(timeout=10)
-        response = client.post(
-            "/v1/destinations", json=VALID | {"latitude": number}, headers=HEADERS
-        )
-        if response.status_code != 201:
-            assert response.json()["error"]["code"] == "destination_slug_taken"
-        return response.status_code
-
-    with ThreadPoolExecutor(attempts) as pool:
-        statuses = sorted(pool.map(attempt, range(attempts)))
-    assert statuses == [201, 409, 409, 409, 409]
+    # Five, because the connection pool holds five connections.
+    outcomes = run_together(attempt, range(5))
+    created, *refused = sorted(outcome.unwrap() for outcome in outcomes)
+    assert created == (201, None)
+    assert refused == [(409, "destination_slug_taken")] * 4
     assert slugs(client) == ["blue-bay"]
 
 
 def test_listing_uses_the_same_number_of_queries_for_1_and_50(client: TestClient) -> None:
-    def count_queries() -> int:
-        statements: list[str] = []
-
-        def record(_c: object, _cur: object, statement: str, *_rest: object) -> None:
-            statements.append(statement)
-
-        event.listen(get_engine(), "before_cursor_execute", record)
-        try:
-            body = client.get("/v1/destinations", params={"limit": 50}).json()
-        finally:
-            event.remove(get_engine(), "before_cursor_execute", record)
-        assert len(body["items"]) == body["total"]
-        return len(statements)
-
     create(client)
-    with_one = count_queries()
+    with record_queries(get_engine()) as with_one:
+        assert len(slugs(client, limit=50)) == 1
     for number in range(49):
         create(client, slug=f"place-{number}")
-    assert count_queries() == with_one == 2
+    with record_queries(get_engine()) as with_fifty:
+        assert len(slugs(client, limit=50)) == 50
+    assert len(with_one) == len(with_fifty) == 2, str(with_fifty)
 
 
 @pytest.mark.parametrize(

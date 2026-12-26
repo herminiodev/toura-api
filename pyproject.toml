@@ -17,6 +17,7 @@ dev = [
  "httpx2>=2.18.1",
  "mypy",
  "pytest",
+ "qa-toolkit[sqlalchemy] @ https://github.com/herminiodev/qa-toolkit/archive/refs/tags/v0.1.0.tar.gz",
  "ruff",
 ]
 

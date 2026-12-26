@@ -4,6 +4,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from qa_toolkit import Contract
 
 from app.core.config import get_settings
 from app.main import create_app
@@ -21,5 +22,8 @@ def migrated_database() -> None:
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
-    with TestClient(create_app(), raise_server_exceptions=False) as test_client:
+    app = create_app()
+    with TestClient(app, raise_server_exceptions=False) as test_client:
+        # Every response in the tests must be what /docs promises to clients.
+        Contract(app.openapi()).watch(test_client)
         yield test_client

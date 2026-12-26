@@ -38,8 +38,9 @@ def test_keeps_a_safe_request_id_and_replaces_an_unsafe_one(client: TestClient) 
     assert unsafe.headers["X-Request-ID"] != "bad id with spaces"
 
 
-def test_unknown_route_uses_the_same_error_format(client: TestClient) -> None:
-    response = client.get("/nothing-here")
+def test_unknown_route_uses_the_same_error_format() -> None:
+    # A plain client: the shared one refuses routes that are not in the contract.
+    response = TestClient(create_app()).get("/nothing-here")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
 
