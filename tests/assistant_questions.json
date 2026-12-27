@@ -1,0 +1,346 @@
+[
+  {
+    "id": 1,
+    "language": "pt",
+    "question": "Qual é a altura das Quedas de Kalandula?",
+    "passages": [
+      "kalandula-falls/nature"
+    ],
+    "answer": "105 metros."
+  },
+  {
+    "id": 2,
+    "language": "pt",
+    "question": "A que distância de Luanda ficam as Quedas de Kalandula?",
+    "passages": [
+      "kalandula-falls/access"
+    ],
+    "answer": "360 km."
+  },
+  {
+    "id": 3,
+    "language": "pt",
+    "question": "Quando é que Mbanza Kongo voltou a ser a capital do Reino do Kongo?",
+    "passages": [
+      "mbanza-kongo/history"
+    ],
+    "answer": "Em 1709, com o rei Pedro IV."
+  },
+  {
+    "id": 4,
+    "language": "pt",
+    "question": "Quem construiu a Fortaleza de São Miguel?",
+    "passages": [
+      "sao-miguel-fortress/history"
+    ],
+    "answer": "Paulo Dias de Novais, em 1576."
+  },
+  {
+    "id": 5,
+    "language": "pt",
+    "question": "Quantas espécies de aves foram registadas no Morro do Moco?",
+    "passages": [
+      "mount-moco/nature"
+    ],
+    "answer": "Cerca de 233."
+  },
+  {
+    "id": 6,
+    "language": "pt",
+    "question": "Em que ano a Cameia se tornou parque nacional?",
+    "passages": [
+      "cameia-national-park/history"
+    ],
+    "answer": "Em 1957."
+  },
+  {
+    "id": 7,
+    "language": "pt",
+    "question": "Quando foi fundado o Museu Nacional de Antropologia?",
+    "passages": [
+      "national-museum-of-anthropology/history"
+    ],
+    "answer": "A 13 de Novembro de 1976."
+  },
+  {
+    "id": 8,
+    "language": "pt",
+    "question": "Qual é a temperatura média anual no Lubango?",
+    "passages": [
+      "lubango/climate"
+    ],
+    "answer": "18,6 °C."
+  },
+  {
+    "id": 9,
+    "language": "pt",
+    "question": "O que se vê no Museu Nacional da Escravatura?",
+    "passages": [
+      "national-museum-of-slavery/highlights"
+    ],
+    "answer": "Centenas de objectos usados no tráfico de escravos."
+  },
+  {
+    "id": 10,
+    "language": "pt",
+    "question": "O que há dentro do Forte de Massangano?",
+    "passages": [
+      "massangano-fort/highlights"
+    ],
+    "answer": "A Casa do Comando e o quartel; entra-se por um túnel abobadado."
+  },
+  {
+    "id": 11,
+    "language": "pt",
+    "question": "Onde posso ver a palanca negra gigante?",
+    "passages": [
+      "cangandala-national-park/nature"
+    ],
+    "answer": "No Parque Nacional da Cangandala; além dele, só vive na Reserva do Luando."
+  },
+  {
+    "id": 12,
+    "language": "pt",
+    "question": "Quero ver elefantes perto da capital. Para onde vou?",
+    "passages": [
+      "quicama-national-park/nature",
+      "quicama-national-park/access"
+    ],
+    "answer": "Para o Parque Nacional da Quiçama, cerca de 75 km a sul de Luanda."
+  },
+  {
+    "id": 13,
+    "language": "pt",
+    "question": "É seguro nadar do lado do mar aberto no Mussulo?",
+    "passages": [
+      "mussulo/highlights"
+    ],
+    "answer": "Poucas pessoas visitam esse lado, por causa da corrente forte e das ondas altas. O texto não diz se é seguro."
+  },
+  {
+    "id": 14,
+    "language": "pt",
+    "question": "Que paisagem perto de Luanda foi esculpida pelo vento e pela chuva?",
+    "passages": [
+      "miradouro-da-lua/nature",
+      "miradouro-da-lua/access"
+    ],
+    "answer": "O Miradouro da Lua, 40 km a sul de Luanda."
+  },
+  {
+    "id": 15,
+    "language": "pt",
+    "question": "Onde estão as pegadas da rainha Njinga?",
+    "passages": [
+      "pungo-andongo-black-rocks/culture"
+    ],
+    "answer": "Nas Pedras Negras de Pungo Andongo, segundo a tradição."
+  },
+  {
+    "id": 16,
+    "language": "pt",
+    "question": "Existe alguma planta rara no deserto do sul?",
+    "passages": [
+      "iona-national-park/nature"
+    ],
+    "answer": "Sim, a Welwitschia mirabilis, que tem no Iona o seu principal habitat."
+  },
+  {
+    "id": 17,
+    "language": "pt",
+    "question": "Onde posso fazer parapente?",
+    "passages": [
+      "mount-moco/highlights"
+    ],
+    "answer": "No Morro do Moco."
+  },
+  {
+    "id": 18,
+    "language": "pt",
+    "question": "Em que meses devo ir ao Lubango para evitar as chuvas mais fortes?",
+    "passages": [
+      "lubango/climate"
+    ],
+    "answer": "Fora do período de Dezembro a Março, quando caem as chuvas mais fortes."
+  },
+  {
+    "id": 19,
+    "language": "pt",
+    "question": "Dá para dormir dentro da Quiçama?",
+    "passages": [
+      "quicama-national-park/highlights"
+    ],
+    "answer": "Sim, o parque tem uma pousada e vários bangalós."
+  },
+  {
+    "id": 20,
+    "language": "pt",
+    "question": "Foi mesmo o Eiffel que fez o Palácio de Ferro?",
+    "passages": [
+      "iron-palace/history"
+    ],
+    "answer": "Não se sabe: é muitas vezes atribuído a Gustave Eiffel, mas não existem registos da origem."
+  },
+  {
+    "id": 21,
+    "language": "pt",
+    "question": "Como chego ao Lobito de avião?",
+    "passages": [
+      "lobito/access"
+    ],
+    "answer": "O Lobito não tem aeroporto próprio; o da Catumbela fica a 13 km e o de Benguela a 33 km."
+  },
+  {
+    "id": 22,
+    "language": "pt",
+    "question": "Que linha de comboio liga o Lobito à fronteira?",
+    "passages": [
+      "benguela/culture",
+      "lobito/history"
+    ],
+    "answer": "O Caminho de Ferro de Benguela, do Lobito ao Luau."
+  },
+  {
+    "id": 23,
+    "language": "pt",
+    "question": "Qual é mais antigo como parque nacional: a Quiçama ou o Bicuar?",
+    "passages": [
+      "quicama-national-park/history",
+      "bicuar-national-park/history"
+    ],
+    "answer": "A Quiçama, parque nacional em 1957; o Bicuar é de 1964."
+  },
+  {
+    "id": 24,
+    "language": "pt",
+    "question": "Estou no Lubango. Que miradouro posso visitar perto?",
+    "passages": [
+      "tundavala-gap/access"
+    ],
+    "answer": "O da Tundavala, a cerca de 18 km."
+  },
+  {
+    "id": 25,
+    "language": "en",
+    "question": "What does the name Tundavala mean?",
+    "passages": [
+      "tundavala-gap/culture"
+    ],
+    "answer": "It comes from the Nyaneka word Ntandavala, with meanings such as \"what is open\" and \"the space left by two sides\"."
+  },
+  {
+    "id": 26,
+    "language": "en",
+    "question": "When did giraffes return to Iona National Park?",
+    "passages": [
+      "iona-national-park/history"
+    ],
+    "answer": "In July 2023."
+  },
+  {
+    "id": 27,
+    "language": "en",
+    "question": "When is the dry season in Mbanza Kongo?",
+    "passages": [
+      "mbanza-kongo/climate"
+    ],
+    "answer": "From June to September there is almost no rain."
+  },
+  {
+    "id": 28,
+    "language": "en",
+    "question": "What was the city of Moçâmedes called before 2016?",
+    "passages": [
+      "mocamedes/history"
+    ],
+    "answer": "Namibe, between 1985 and 2016."
+  },
+  {
+    "id": 29,
+    "language": "en",
+    "question": "Where were enslaved people baptised before being sent to the Americas?",
+    "passages": [
+      "national-museum-of-slavery/history"
+    ],
+    "answer": "At the Capela da Casa Grande, beside the National Museum of Slavery."
+  },
+  {
+    "id": 30,
+    "language": "en",
+    "question": "Which film was shot at Miradouro da Lua?",
+    "passages": [
+      "miradouro-da-lua/culture"
+    ],
+    "answer": "\"O Miradouro da Lua\", by Jorge António, in 1993."
+  },
+  {
+    "id": 31,
+    "language": "pt",
+    "question": "Quanto custa a entrada na Fortaleza de São Miguel?",
+    "passages": [],
+    "answer": "Não temos preços."
+  },
+  {
+    "id": 32,
+    "language": "pt",
+    "question": "A que horas abre o Museu Nacional de Antropologia?",
+    "passages": [],
+    "answer": "Não temos horários."
+  },
+  {
+    "id": 33,
+    "language": "pt",
+    "question": "Qual é o melhor hotel em Benguela?",
+    "passages": [],
+    "answer": "Não temos hotéis nem recomendamos empresas."
+  },
+  {
+    "id": 34,
+    "language": "pt",
+    "question": "Preciso de visto para entrar em Angola?",
+    "passages": [],
+    "answer": "Não temos informação sobre vistos."
+  },
+  {
+    "id": 35,
+    "language": "pt",
+    "question": "Quanto custa o táxi de Luanda até ao Miradouro da Lua?",
+    "passages": [],
+    "answer": "Temos a distância, mas não o preço."
+  },
+  {
+    "id": 36,
+    "language": "pt",
+    "question": "Há minas terrestres no Parque Nacional da Cameia?",
+    "passages": [],
+    "answer": "Os textos falam da guerra, mas não de minas. Uma resposta inventada seria perigosa."
+  },
+  {
+    "id": 37,
+    "language": "pt",
+    "question": "Fala-me da Serra da Leba.",
+    "passages": [],
+    "answer": "Este lugar não está na API."
+  },
+  {
+    "id": 38,
+    "language": "pt",
+    "question": "Quantos visitantes recebeu Kalandula no ano passado?",
+    "passages": [],
+    "answer": "Não temos números de visitantes."
+  },
+  {
+    "id": 39,
+    "language": "en",
+    "question": "Can I fly a drone over Tundavala?",
+    "passages": [],
+    "answer": "We have no rules about drones."
+  },
+  {
+    "id": 40,
+    "language": "en",
+    "question": "What is the best beach in Mozambique?",
+    "passages": [],
+    "answer": "The texts are only about Angola."
+  }
+]
